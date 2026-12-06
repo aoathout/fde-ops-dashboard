@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC recorded fixture. Not a model response and not a shift briefing.",
+  "model": "fixture-replay",
+  "prompt": "SYNTHETIC fixture prompt. This is not a shift briefing and must not be shown as one.",
+  "prompt_sha256": "3176ccf50ddb9b7180d2c344e1cc6ca6a882ee5e93efd9134a0db09a343c8e5f",
+  "text": "SYNTHETIC fixture response. The shift briefing is not implemented.",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0
+}
