@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments and tool caches
+.venv
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local config and landed data. Commit .env.example only.
+.env
+.env.*
+!.env.example
+data/
+
+# Generated eval reports. The stub baseline under evals/baselines stays committed.
+evals/results/*
+!evals/results/.gitkeep
