@@ -1,0 +1,116 @@
+{
+  "synthetic": false,
+  "note": "Trimmed point-in-time GBFS sample for lower Manhattan. GBFS does not provide January 2024 history. Observed when this snapshot was saved for the demo.",
+  "source_url": "https://gbfs.citibikenyc.com/gbfs/gbfs.json",
+  "observed_at": "2026-12-07T23:30:00Z",
+  "stations": [
+    {
+      "station_id": "06439006-11b6-44f0-8545-c9d39035f32a",
+      "name": "Vesey St & Church St",
+      "lat": 40.71221958009051,
+      "lon": -74.01047229766846,
+      "capacity": 78,
+      "num_bikes_available": 0,
+      "num_docks_available": 0
+    },
+    {
+      "station_id": "66db447a-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "Broad St & Bridge St",
+      "lat": 40.70365182,
+      "lon": -74.01167797,
+      "capacity": 49,
+      "num_bikes_available": 33,
+      "num_docks_available": 10
+    },
+    {
+      "station_id": "66dbec40-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "E 5 St & Ave C",
+      "lat": 40.72299208,
+      "lon": -73.97995466,
+      "capacity": 55,
+      "num_bikes_available": 17,
+      "num_docks_available": 37
+    },
+    {
+      "station_id": "66db3687-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "Columbia Heights & Cranberry St",
+      "lat": 40.70037867,
+      "lon": -73.99548059,
+      "capacity": 37,
+      "num_bikes_available": 14,
+      "num_docks_available": 17
+    },
+    {
+      "station_id": "66db75cc-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "South St & Gouverneur Ln",
+      "lat": 40.70355377,
+      "lon": -74.00670227,
+      "capacity": 43,
+      "num_bikes_available": 35,
+      "num_docks_available": 0
+    },
+    {
+      "station_id": "7d5fa1f0-4069-4d5d-b735-5d500597394a",
+      "name": "W Broadway & Watts St",
+      "lat": 40.72323,
+      "lon": -74.00314,
+      "capacity": 51,
+      "num_bikes_available": 38,
+      "num_docks_available": 11
+    },
+    {
+      "station_id": "66dbcbbc-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "West Thames St",
+      "lat": 40.70834698,
+      "lon": -74.01713445,
+      "capacity": 73,
+      "num_bikes_available": 67,
+      "num_docks_available": 3
+    },
+    {
+      "station_id": "c00ef46d-fcde-48e2-afbd-0fb595fe3fa7",
+      "name": "South St & Broad St",
+      "lat": 40.70188858913366,
+      "lon": -74.01089876890182,
+      "capacity": 31,
+      "num_bikes_available": 26,
+      "num_docks_available": 0
+    },
+    {
+      "station_id": "66db76a1-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "E 6 St & Ave B",
+      "lat": 40.72453734,
+      "lon": -73.98185424,
+      "capacity": 95,
+      "num_bikes_available": 71,
+      "num_docks_available": 20
+    },
+    {
+      "station_id": "66dc0f8a-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "E 3 St & 1 Ave",
+      "lat": 40.72467721,
+      "lon": -73.98783413,
+      "capacity": 59,
+      "num_bikes_available": 24,
+      "num_docks_available": 34
+    },
+    {
+      "station_id": "66db9e99-0aca-11e7-82f6-3863bb44ef7c",
+      "name": "Stanton St & Mangin St",
+      "lat": 40.71782143,
+      "lon": -73.97628939,
+      "capacity": 19,
+      "num_bikes_available": 11,
+      "num_docks_available": 0
+    },
+    {
+      "station_id": "f833d403-2cf5-424a-a3b3-0314a44b4a67",
+      "name": "Clinton St & Cherry St",
+      "lat": 40.711471394469264,
+      "lon": -73.98672603070736,
+      "capacity": 49,
+      "num_bikes_available": 22,
+      "num_docks_available": 19
+    }
+  ]
+}

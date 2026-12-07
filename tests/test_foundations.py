@@ -7,7 +7,7 @@ import pytest
 
 from ops_dashboard.config import Settings
 from ops_dashboard.constants import (
-    DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+    DEFAULT_DAILY_SPEND_CAP_USD,
     DEFAULT_PORT,
     FIXTURE_PROVIDER,
 )
@@ -25,10 +25,11 @@ from ops_dashboard.synth import generate_work_orders
 
 def test_settings_defaults_and_env_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("PORT", raising=False)
+    monkeypatch.delenv("DAILY_SPEND_CAP_USD", raising=False)
     monkeypatch.delenv("LLM_DAILY_SPEND_CAP_USD", raising=False)
     defaults = Settings(_env_file=None)
     assert defaults.port == DEFAULT_PORT
-    assert defaults.llm_daily_spend_cap_usd == DEFAULT_DAILY_LLM_SPEND_CAP_USD
+    assert defaults.daily_spend_cap_usd == DEFAULT_DAILY_SPEND_CAP_USD
     assert defaults.llm_provider == FIXTURE_PROVIDER
 
     monkeypatch.setenv("PORT", "8123")
@@ -64,7 +65,7 @@ def test_recorded_fixture_completes_and_live_calls_stay_disabled(repo_root: Path
         provider=FIXTURE_PROVIDER,
         fixture_dir=fixture_path.parent,
         model=payload["model"],
-        spend_cap_usd=DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+        spend_cap_usd=DEFAULT_DAILY_SPEND_CAP_USD,
     )
     completion = client.complete(payload["prompt"])
     assert completion.text == payload["text"]
@@ -79,7 +80,7 @@ def test_recorded_fixture_completes_and_live_calls_stay_disabled(repo_root: Path
         provider="some-provider",
         fixture_dir=fixture_path.parent,
         model=payload["model"],
-        spend_cap_usd=DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+        spend_cap_usd=DEFAULT_DAILY_SPEND_CAP_USD,
     )
     with pytest.raises(LlmLiveCallsDisabled):
         live.complete(payload["prompt"])
@@ -107,14 +108,14 @@ def test_fixture_hash_mismatch_is_rejected(tmp_path: Path) -> None:
         provider=FIXTURE_PROVIDER,
         fixture_dir=tmp_path,
         model="fixture-replay",
-        spend_cap_usd=DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+        spend_cap_usd=DEFAULT_DAILY_SPEND_CAP_USD,
     )
     with pytest.raises(FixtureFormatError, match="prompt_sha256"):
         client.complete("SYNTHETIC prompt")
 
 
 def test_spend_cap_allows_the_cap_and_rejects_overage() -> None:
-    cap_usd = DEFAULT_DAILY_LLM_SPEND_CAP_USD
+    cap_usd = 1.0
     assert_within_daily_spend_cap(spent_usd=cap_usd, cap_usd=cap_usd)
     with pytest.raises(SpendCapExceeded):
         assert_within_daily_spend_cap(spent_usd=cap_usd + 0.01, cap_usd=cap_usd)

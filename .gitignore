@@ -16,7 +16,8 @@ wheels/
 .env
 .env.*
 !.env.example
-data/
+data/raw/
+data/mart/
 
 # Generated eval reports. The stub baseline under evals/baselines stays committed.
 evals/results/*

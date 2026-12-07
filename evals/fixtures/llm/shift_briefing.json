@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC recorded fixture. Echoes the grounded briefing for the committed replay. Not a live model response.",
+  "model": "fixture-replay",
+  "prompt": "11 requests are still open. 2 are inside the breach window.\nMatch rate is 46% (11 of 24). 13 have no accepted work order.\nThe open hotspot is 02 MANHATTAN with 5 requests.\nTomorrow's forecast at the sample point is 0.0 mm of precipitation and 0.0 cm of snow. Tomorrow is below freezing, with a low of -9 C, and little new precipitation. SYNTHETIC Winter Weather Advisory for Lower Manhattan until January 17, 6:00 AM EST\n4 new Street Light Condition requests in 6h, after 0 in the previous 6h.",
+  "prompt_sha256": "00c60b62ecc305745df78f20a5b3a0053a53e59393c43c2e436a674edcd84c86",
+  "text": "11 requests are still open. 2 are inside the breach window.\nMatch rate is 46% (11 of 24). 13 have no accepted work order.\nThe open hotspot is 02 MANHATTAN with 5 requests.\nTomorrow's forecast at the sample point is 0.0 mm of precipitation and 0.0 cm of snow. Tomorrow is below freezing, with a low of -9 C, and little new precipitation. SYNTHETIC Winter Weather Advisory for Lower Manhattan until January 17, 6:00 AM EST\n4 new Street Light Condition requests in 6h, after 0 in the previous 6h.",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0
+}

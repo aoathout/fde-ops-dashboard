@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northgate District Public Works</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --paper: #f4f0e8;
+      --card: #fffdf8;
+      --line: #d6d0c4;
+      --rust: #9a3412;
+      --pine: #3f6212;
+      --amber: #b45309;
+      --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Source Sans 3", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: #292524;
+      color: #faf7f2;
+      padding: 1.25rem 1.5rem 1rem;
+    }
+    header p { margin: 0.35rem 0 0; color: #e7e5e4; }
+    a { color: var(--rust); }
+    main { padding: 1rem 1.5rem 2.5rem; max-width: 1100px; }
+    nav a { margin-right: 1rem; color: #fdba74; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .card strong { display: block; font-size: 1.6rem; }
+    .card span { color: #57534e; font-size: 0.9rem; }
+    section { margin-top: 1.25rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); }
+    th, td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.8rem; letter-spacing: 0.03em; text-transform: uppercase; color: #57534e; }
+    .bar { height: 0.7rem; background: #fed7aa; border-radius: 99px; }
+    .bar span { display: block; height: 100%; background: var(--rust); border-radius: 99px; }
+    .stale { color: var(--bad); font-weight: 650; }
+    .fresh { color: var(--pine); font-weight: 650; }
+    .note { color: #44403c; }
+    form { display: flex; gap: 0.5rem; align-items: end; flex-wrap: wrap; margin-top: 0.75rem; }
+    button, .button {
+      background: var(--rust);
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .ghost { background: transparent; color: #fdba74; border: 1px solid #fdba74; }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      main, header { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/?{{ query }}">Overview</a>
+      <a href="/unmatched?{{ query }}">Unmatched</a>
+      <a href="/drill?kind=open&{{ query }}">Open queue</a>
+    </nav>
+    <h1>Northgate District Public Works</h1>
+    <p>
+      Replay at {{ dashboard.as_of.strftime("%Y-%m-%d %H:%M %Z") }}.
+      Boards 01, 02, and 03 Manhattan. Work orders are synthetic. 311, collisions, and the forecast are public extracts.
+    </p>
+    <form method="get">
+      <label>As of
+        <input name="as_of" value="{{ dashboard.as_of.isoformat() }}" size="32">
+      </label>
+      {% if request.query_params.get("break_feed") %}
+        <input type="hidden" name="break_feed" value="{{ request.query_params.get('break_feed') }}">
+      {% endif %}
+      <button type="submit">Replay</button>
+      <a class="button ghost" href="/?as_of={{ replay_as_of }}&break_feed=citibike">Mark Citi Bike stale</a>
+    </form>
+  </header>
+  <main>
+    {% if dashboard.feeds and dashboard.feeds[0].error %}
+      <p class="stale">{{ dashboard.feeds[0].error }}</p>
+    {% endif %}
+
+    {% if page == "overview" %}
+      <section class="grid">
+        <a class="card" href="/drill?kind=open&{{ query }}">
+          <span>Open backlog</span>
+          <strong>{{ dashboard.open_requests()|length }}</strong>
+        </a>
+        <a class="card" href="/drill?kind=alert&alert_id={{ dashboard.alerts[0].alert_id if dashboard.alerts else '' }}&{{ query }}">
+          <span>Breach risk</span>
+          <strong>{{ dashboard.alerts|selectattr("kind", "equalto", "breach")|list|length }}</strong>
+        </a>
+        <a class="card" href="/drill?kind=hotspot&board={{ dashboard.hotspots[0].community_board if dashboard.hotspots else '' }}&{{ query }}">
+          <span>Hotspot</span>
+          <strong>{{ dashboard.hotspots[0].community_board if dashboard.hotspots else "None" }}</strong>
+        </a>
+        <a class="card" href="/unmatched?{{ query }}">
+          <span>Match rate</span>
+          <strong>{{ "%.0f"|format(dashboard.match_rate * 100) }}%</strong>
+        </a>
+      </section>
+
+      <section>
+        <h2>Alerts</h2>
+        <table>
+          <tr><th>Kind</th><th>What to look at</th><th>Rows</th></tr>
+          {% for alert in dashboard.alerts %}
+            <tr>
+              <td>{{ alert.kind }}</td>
+              <td>{{ alert.detail }}</td>
+              <td><a href="/drill?kind=alert&alert_id={{ alert.alert_id }}&{{ query }}">{{ alert.request_ids|length }}</a></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">No alerts at this replay time.</td></tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section>
+        <h2>Open backlog by age</h2>
+        <table>
+          {% for bucket in dashboard.backlog %}
+            <tr>
+              <td><a href="/drill?kind=backlog&bucket={{ bucket.label }}&{{ query }}">{{ bucket.label }}</a></td>
+              <td>{{ bucket.count }}</td>
+              <td><div class="bar"><span style="width: {{ [bucket.count * 12, 100]|min }}%"></span></div></td>
+            </tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section>
+        <h2>Hotspots and the rest of the shift</h2>
+        <p class="note">
+          {{ dashboard.collisions_on_day|length }} Manhattan collisions on this calendar day.
+          Tomorrow at the sample point: {{ "%.1f"|format(dashboard.tomorrow_precip_mm) }} mm precipitation,
+          {{ "%.1f"|format(dashboard.tomorrow_snow_cm) }} cm snow
+          {% if dashboard.tomorrow_low_c is not none %}, low {{ "%.0f"|format(dashboard.tomorrow_low_c) }} C{% endif %}.
+          <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>.
+        </p>
+        <table>
+          {% for hotspot in dashboard.hotspots %}
+            <tr>
+              <td><a href="/drill?kind=hotspot&board={{ hotspot.community_board }}&{{ query }}">{{ hotspot.community_board }}</a></td>
+              <td>{{ hotspot.count }} open</td>
+            </tr>
+          {% endfor %}
+        </table>
+        {% if dashboard.nws_alerts %}
+          <p>{{ dashboard.nws_alerts[0].headline }}</p>
+        {% endif %}
+      </section>
+
+      <section>
+        <h2>Priority queue</h2>
+        <table>
+          <tr><th>Request</th><th>Type</th><th>Board</th><th>Link</th></tr>
+          {% for request, reason in rows %}
+            <tr>
+              <td><a href="/drill?kind=ids&request_id={{ request.request_id }}&{{ query }}">{{ request.request_id }}</a></td>
+              <td>{{ request.complaint_type }}</td>
+              <td>{{ request.community_board }}</td>
+              <td>{{ reason }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section>
+        <h2>Shift briefing</h2>
+        <p class="note">Fixture status: {{ dashboard.fixture_status }}. Cost ${{ "%.2f"|format(dashboard.fixture_cost_usd) }}. Sentences are built from the rows. The fixture provider may only echo them.</p>
+        <ol>
+          {% for sentence in dashboard.briefing %}
+            <li>
+              {{ sentence.text }}
+              {% for request_id in sentence.request_ids[:6] %}
+                <a href="/drill?kind=ids&request_id={{ request_id }}&{{ query }}">{{ request_id }}</a>
+              {% endfor %}
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section>
+        <h2>Messy work-order export</h2>
+        <ul>
+          {% for defect in dashboard.defects %}
+            <li>{{ defect }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Feed freshness</h2>
+        <table>
+          <tr><th>Feed</th><th>Rows</th><th>Age</th><th>Status</th></tr>
+          {% for feed in dashboard.feeds %}
+            <tr>
+              <td>{{ feed.feed }}</td>
+              <td>{{ feed.row_count }}</td>
+              <td>{% if feed.age_hours is not none %}{{ "%.1f"|format(feed.age_hours) }}h{% else %}unknown{% endif %}</td>
+              <td class="{{ 'stale' if feed.stale else 'fresh' }}">{{ "stale" if feed.stale else "fresh" }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+        <p class="note">{{ dashboard.stations|length }} Citi Bike stations in the lower-Manhattan sample. GBFS has no January 2024 history, so bike counts are a later observation.</p>
+      </section>
+    {% elif page == "unmatched" %}
+      <section>
+        <h2>Unmatched 311 requests</h2>
+        <p class="note">Each row is unmatched for a reason the matcher stored. The generator's answer key is not used here.</p>
+        <table>
+          <tr><th>Request</th><th>Type</th><th>Address</th><th>Reason</th></tr>
+          {% for request, reason in rows %}
+            <tr>
+              <td><a href="/drill?kind=ids&request_id={{ request.request_id }}&{{ query }}">{{ request.request_id }}</a></td>
+              <td>{{ request.complaint_type }}</td>
+              <td>{{ request.address_raw or "No address on the 311 row" }}</td>
+              <td>{{ reason }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      </section>
+    {% else %}
+      <section>
+        <h2>{{ drill_title }}</h2>
+        <table>
+          <tr><th>Request</th><th>Created</th><th>Type</th><th>Board</th><th>Work order</th></tr>
+          {% for request, work_order in rows %}
+            <tr>
+              <td>{{ request.request_id }}</td>
+              <td>{{ request.source_created }}</td>
+              <td>{{ request.complaint_type }}</td>
+              <td>{{ request.community_board }}</td>
+              <td>{{ work_order or "—" }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">No rows.</td></tr>
+          {% endfor %}
+        </table>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

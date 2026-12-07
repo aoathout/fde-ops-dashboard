@@ -1,7 +1,7 @@
 """Shared literals. Values that appear more than once live here."""
 
 SERVICE_NAME = "ops-dashboard"
-APP_STAGE = "foundations"
+APP_STAGE = "mvp"
 HEALTH_PATH = "/health"
 HEALTH_STATUS_OK = "ok"
 ROOT_PATH = "/"
@@ -41,8 +41,59 @@ DEFAULT_DATA_RAW_DIR = "data/raw"
 FIXTURE_PROVIDER = "fixture"
 DEFAULT_LLM_MODEL = "fixture-replay"
 DEFAULT_LLM_FIXTURE_DIR = "evals/fixtures/llm"
-# The plan requires a spend cap and does not name an amount. See docs/DECISIONS.md.
-DEFAULT_DAILY_LLM_SPEND_CAP_USD = 2.0
+# Cross-repo default. Demo deploys set DAILY_SPEND_CAP_USD explicitly. See docs/DECISIONS.md.
+DEFAULT_DAILY_SPEND_CAP_USD = 0.0
+
+SOURCE_TIMEZONE = "America/New_York"
+REPLAY_AS_OF = "2024-01-16T16:00:00-05:00"
+REPLAY_WINDOW_START = "2024-01-15T00:00:00-05:00"
+NORTHGATE_BOARDS = ("01 MANHATTAN", "02 MANHATTAN", "03 MANHATTAN")
+SNAPSHOT_DIR = "data/snapshots"
+CUSTOMER_DIR = "data/customer"
+MART_DIR = "data/mart"
+
+MATCH_THRESHOLD = 0.7
+REFERENCE_SCORE = 1.0
+TYPE_CONFLICT_SCORE = 0.55
+ADDRESS_SCORE = 0.86
+FUZZY_SCORE = 0.74
+FUZZY_MIN_RATIO = 0.9
+TIME_WINDOW_HOURS = 36
+WORK_ORDER_OPEN_LAG_MINUTES = 10
+
+BREACH_LEAD_HOURS = 8.0
+BREACH_MIN_AGE_FRACTION = 0.25
+SPIKE_WINDOW_HOURS = 6
+SPIKE_MIN_COUNT = 3
+SPIKE_RATIO = 2.0
+STALE_AFTER_HOURS = 24.0
+BROKEN_FEED_AGE_HOURS = 48.0
+DEFAULT_TARGET_HOURS = 48
+
+AGE_BUCKETS = (
+    (0.0, 12.0, "0-12h"),
+    (12.0, 24.0, "12-24h"),
+    (24.0, 72.0, "24-72h"),
+    (72.0, None, "72h+"),
+)
+
+FETCH_ATTEMPTS = 3
+FETCH_BACKOFF_SECONDS = 0.4
+
+STREET_SUFFIXES = {
+    "STREET": "ST",
+    "AVENUE": "AVE",
+    "BOULEVARD": "BLVD",
+    "PLACE": "PL",
+    "ROAD": "RD",
+}
+STREET_DIRECTIONS = {"EAST": "E", "WEST": "W", "NORTH": "N", "SOUTH": "S"}
+STRATEGY_MODULUS = 7
+RENAME_COLUMN_AFTER_INDEX = 12
+NO_WORK_ORDER_STRATEGY = 0
+ADDRESS_STRATEGY = 1
+FUZZY_STRATEGY = 4
+TYPE_CONFLICT_STRATEGY = 5
 
 RAW_LANDING_NOTE = "Raw landing file. Not normalized. Not a full historical extract."
 
@@ -54,9 +105,11 @@ MAX_STREET_NUMBER = 200
 COMPLAINT_TYPES = ("Street light out", "Pothole", "Missed collection")
 STREET_NAMES = ("Synthetic Ave", "Fixture St", "Example Blvd")
 
-HARNESS_NAME = "stub"
+HARNESS_NAME = "reconciliation"
 HARNESS_NOTE = (
-    "Stub scorer over a synthetic fixture. It does not match 311 requests to work orders."
+    "Scored against the generator's known work-order links for the committed 311 snapshot. "
+    "A link whose work order opens after the replay instant is not yet expected. "
+    "Type conflicts are left unmatched, so recall is not 100%."
 )
 BASELINE_KEYS = ("case_count", "precision", "recall")
 

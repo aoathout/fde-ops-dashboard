@@ -1,0 +1,34 @@
+{
+  "replay_as_of": "2024-01-16T16:00:00-05:00",
+  "window_start": "2024-01-15T00:00:00-05:00",
+  "window_end": "2024-01-18T00:00:00-05:00",
+  "community_boards": ["01 MANHATTAN", "02 MANHATTAN", "03 MANHATTAN"],
+  "feeds": {
+    "311": {
+      "fetched_at": "2024-01-16T15:30:00-05:00",
+      "synthetic": false,
+      "note": "NYC Open Data SODA erm2-nwe9, 40 rows, public-works complaint types, community boards 01-03 Manhattan, created 15-17 Jan 2024. Timestamps in the extract are America/New_York with no offset."
+    },
+    "collisions": {
+      "fetched_at": "2024-01-16T15:30:00-05:00",
+      "synthetic": false,
+      "note": "NYC Open Data SODA h9gi-nx95, 15 Manhattan collisions on 15-16 Jan 2024."
+    },
+    "open-meteo": {
+      "fetched_at": "2024-01-16T15:30:00-05:00",
+      "synthetic": false,
+      "note": "Open-Meteo archive API for 40.71, -74.01 on 15-17 Jan 2024. Data is CC BY 4.0. Attribute Open-Meteo.com when shown."
+    },
+    "nws-alerts": {
+      "fetched_at": "2024-01-16T15:30:00-05:00",
+      "synthetic": true,
+      "note": "The active NWS API cannot replay January 2024. The committed alert is synthetic and labeled as such."
+    },
+    "citibike": {
+      "fetched_at": "2024-01-16T15:30:00-05:00",
+      "observed_at": "2026-12-07T23:30:00Z",
+      "synthetic": false,
+      "note": "Twelve lower-Manhattan GBFS stations. GBFS has no January 2024 history, so the bike and dock counts are a December 2026 observation. fetched_at is the replay clock used for freshness."
+    }
+  }
+}
