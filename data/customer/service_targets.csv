@@ -1,0 +1,10 @@
+complaint_type,target_hours
+Traffic Signal Condition,8
+Street Light Condition,24
+Street Condition,72
+Dirty Condition,48
+Water System,24
+Missed Collection,24
+Sewer,24
+Snow,12
+Sanitation Condition,48

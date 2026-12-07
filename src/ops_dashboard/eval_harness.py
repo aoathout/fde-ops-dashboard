@@ -154,14 +154,25 @@ def compare_baseline(report: EvalReport, baseline: dict[str, object]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # evaluate.py imports score_id_links from this module, so this import stays
+    # inside main() to break the cycle.
+    from ops_dashboard.constants import CUSTOMER_DIR, MART_DIR, SNAPSHOT_DIR
+    from ops_dashboard.evaluate import run_replay_eval
+
     parser = argparse.ArgumentParser(
-        description="Score the synthetic reconciliation fixture. This is a stub harness."
+        description="Score reconciliation on the committed replay snapshot."
     )
-    parser.add_argument("--fixture", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, default=None)
+    parser.add_argument("--snapshot-dir", type=Path, default=Path(SNAPSHOT_DIR))
+    parser.add_argument("--customer-dir", type=Path, default=Path(CUSTOMER_DIR))
+    parser.add_argument("--mart-dir", type=Path, default=Path(MART_DIR))
     args = parser.parse_args(argv)
-    report = run_reconciliation_stub(args.fixture)
+    report = run_replay_eval(
+        snapshot_dir=args.snapshot_dir,
+        customer_dir=args.customer_dir,
+        mart_dir=args.mart_dir,
+    )
     write_report(report, args.output)
     if args.baseline is not None:
         try:
@@ -172,10 +183,41 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def score_id_links(expected: dict[str, str | None], predicted: dict[str, str | None]) -> EvalReport:
+    """Score accepted work-order ids against the generator's known links."""
+    true_positive = 0
+    false_positive = 0
+    false_negative = 0
+    true_negative = 0
+    for case_id in sorted(set(expected) | set(predicted)):
+        expected_id = expected.get(case_id)
+        predicted_id = predicted.get(case_id)
+        if expected_id and predicted_id == expected_id:
+            true_positive += 1
+        elif predicted_id and predicted_id != expected_id:
+            false_positive += 1
+        elif expected_id and predicted_id != expected_id:
+            false_negative += 1
+        else:
+            true_negative += 1
+    return EvalReport(
+        synthetic=True,
+        harness=HARNESS_NAME,
+        case_count=true_positive + false_positive + false_negative + true_negative,
+        true_positive=true_positive,
+        false_positive=false_positive,
+        false_negative=false_negative,
+        true_negative=true_negative,
+        precision=_ratio(true_positive, true_positive + false_positive),
+        recall=_ratio(true_positive, true_positive + false_negative),
+        note=HARNESS_NOTE,
+    )
+
+
 def _ratio(numerator: int, denominator: int) -> float | None:
     if denominator == 0:
         return None
-    return numerator / denominator
+    return round(numerator / denominator, 4)
 
 
 def _record_type(record: dict[str, object], line_number: int) -> FixtureRecordType:

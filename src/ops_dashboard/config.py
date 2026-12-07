@@ -5,8 +5,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ops_dashboard.constants import (
     ALLOWED_LOG_LEVELS,
+    CUSTOMER_DIR,
     DEFAULT_APP_ENV,
-    DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+    DEFAULT_DAILY_SPEND_CAP_USD,
     DEFAULT_DATA_RAW_DIR,
     DEFAULT_HOST,
     DEFAULT_LLM_FIXTURE_DIR,
@@ -15,6 +16,8 @@ from ops_dashboard.constants import (
     DEFAULT_PORT,
     DEFAULT_USER_AGENT,
     FIXTURE_PROVIDER,
+    MART_DIR,
+    SNAPSHOT_DIR,
 )
 
 
@@ -34,12 +37,15 @@ class Settings(BaseSettings):
     http_user_agent: str = DEFAULT_USER_AGENT
     socrata_app_token: str = ""
     data_raw_dir: Path = Path(DEFAULT_DATA_RAW_DIR)
+    snapshot_dir: Path = Path(SNAPSHOT_DIR)
+    customer_dir: Path = Path(CUSTOMER_DIR)
+    mart_dir: Path = Path(MART_DIR)
     llm_recorded_fixtures: bool = True
     llm_provider: str = FIXTURE_PROVIDER
     llm_model: str = DEFAULT_LLM_MODEL
     llm_fixture_dir: Path = Path(DEFAULT_LLM_FIXTURE_DIR)
-    llm_daily_spend_cap_usd: float = Field(
-        default=DEFAULT_DAILY_LLM_SPEND_CAP_USD,
+    daily_spend_cap_usd: float = Field(
+        default=DEFAULT_DAILY_SPEND_CAP_USD,
         ge=0,
     )
 

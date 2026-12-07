@@ -16,6 +16,9 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY src ./src
+COPY data/snapshots ./data/snapshots
+COPY data/customer ./data/customer
+COPY evals/fixtures ./evals/fixtures
 RUN uv sync --frozen --no-dev
 
 EXPOSE 8000

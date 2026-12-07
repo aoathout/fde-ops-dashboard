@@ -4,6 +4,8 @@ Markdown conversion of the Project 2 sections from the FDE portfolio scoping pla
 
 Choices this repository made where the plan left an opening, and the split into three repos instead of one monorepo, are recorded in [DECISIONS.md](DECISIONS.md). They are not edited into the plan text below.
 
+The MVP in this document now runs from committed snapshots. The README has the quickstart and the demo walkthrough. Eval numbers are in [evals/baselines/summary.md](../evals/baselines/summary.md).
+
 A link check from this repo on 6 Dec 2026 is appended at the end. It does not replace the plan's own caveats.
 
 ## The plan in one line
@@ -208,7 +210,7 @@ The project README in this repo is the foundations version: the brief, how to ru
 - Effort figures are the plan author's estimates for one experienced engineer directing coding agents; expect plus or minus 40 percent. None of the targets above are measured yet.
 - Texas, California, Maine and the FATURA Zenodo links (projects 1 and 3) could not be fetched by script from the plan author's machine; they are listed because search surfaced them. Open them in a browser before building on them. This repo did not re-check those four links.
 - ISO form copyright (project 1): link to regulator-hosted copies, do not redistribute, and keep a short note in the repo.
-- Public demo cost and abuse: keep uploads off or sample-only, cap spend, and use recorded-fixture mode for CI. This repo's client refuses live model calls. The daily cap defaults to $2, a local choice recorded in [DECISIONS.md](DECISIONS.md), because the plan requires a cap and does not name an amount. Nothing in CI spends money.
+- Public demo cost and abuse: keep uploads off or sample-only, cap spend, and use recorded-fixture mode for CI. This repo's client refuses live model calls. The daily cap defaults to $0 (`DAILY_SPEND_CAP_USD`), the cross-repo default recorded in [DECISIONS.md](DECISIONS.md). The plan requires a cap and does not name an amount. Nothing in CI spends money.
 - Check your employment agreement for any outside-work or IP clause before publishing, even though no day-job code or data is involved.
 - Public API terms and limits (Open-Meteo, Socrata, NWS) can change; read each before relying on a scheduled load.
 

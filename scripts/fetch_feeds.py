@@ -7,8 +7,8 @@ Usage:
     uv run python scripts/fetch_feeds.py open-meteo
     uv run python scripts/fetch_feeds.py citibike
 
-Files land under data/raw, which is gitignored. This script does not page,
-retry, or normalize. Those behaviors are milestone M1.
+Files land under data/raw, which is gitignored. The script retries a few times.
+It does not page through a full extract. The offline demo uses data/snapshots.
 """
 
 from ops_dashboard.fetch import main

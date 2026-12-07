@@ -1,8 +1,0 @@
-{
-  "synthetic": true,
-  "harness": "stub",
-  "case_count": 4,
-  "precision": 0.5,
-  "recall": 0.5,
-  "note": "Expected scores for evals/fixtures/synthetic_reconciliation.jsonl. This is not a measured match rate."
-}

@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "note": "The National Weather Service active-alerts API only returns current alerts, so it cannot replay 16 Jan 2024. This one feature is a synthetic advisory in the shape of an api.weather.gov alert, for the replay window only.",
+  "features": [
+    {
+      "properties": {
+        "event": "Winter Weather Advisory",
+        "headline": "SYNTHETIC Winter Weather Advisory for Lower Manhattan until January 17, 6:00 AM EST",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "onset": "2024-01-16T12:00:00-05:00",
+        "ends": "2024-01-17T06:00:00-05:00",
+        "areaDesc": "New York (Manhattan)"
+      }
+    }
+  ]
+}

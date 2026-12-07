@@ -1,5 +1,0 @@
-{"record_type":"meta","synthetic":true,"note":"SYNTHETIC fixture for the reconciliation backtest harness. These rows are invented placeholders. They are not NYC 311 requests or work orders. The stub scorer does not run a matcher."}
-{"record_type":"case","synthetic":true,"case_id":"syn-tp","expected_match":true,"predicted_match":true,"note":"SYNTHETIC true positive. Not a real match."}
-{"record_type":"case","synthetic":true,"case_id":"syn-fp","expected_match":false,"predicted_match":true,"note":"SYNTHETIC false positive. Not a real match."}
-{"record_type":"case","synthetic":true,"case_id":"syn-fn","expected_match":true,"predicted_match":false,"note":"SYNTHETIC false negative. Not a real match."}
-{"record_type":"case","synthetic":true,"case_id":"syn-tn","expected_match":false,"predicted_match":false,"note":"SYNTHETIC true negative. Not a real match."}

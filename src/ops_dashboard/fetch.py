@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,6 +13,8 @@ from ops_dashboard.config import Settings
 from ops_dashboard.constants import (
     ACCEPT_HEADER,
     DEFAULT_FETCH_LIMIT,
+    FETCH_ATTEMPTS,
+    FETCH_BACKOFF_SECONDS,
     HTTP_ACCEPT,
     HTTP_TIMEOUT_SECONDS,
     RAW_LANDING_NOTE,
@@ -65,11 +68,7 @@ def fetch_feed(
     owns_client = client is None
     http = client or httpx.Client(timeout=HTTP_TIMEOUT_SECONDS, follow_redirects=True)
     try:
-        response = http.get(url, headers=headers)
-        try:
-            response.raise_for_status()
-        except httpx.HTTPStatusError as exc:
-            raise FeedFetchError(f"{feed.value} returned HTTP {exc.response.status_code}") from exc
+        response = _get_with_retries(http, url, headers, feed, sleep=owns_client)
         body = response.content
     finally:
         if owns_client:
@@ -102,11 +101,35 @@ def fetch_feed(
     )
 
 
+def _get_with_retries(
+    http: httpx.Client,
+    url: str,
+    headers: dict[str, str],
+    feed: Feed,
+    *,
+    sleep: bool,
+) -> httpx.Response:
+    last_error: FeedFetchError | None = None
+    for attempt in range(FETCH_ATTEMPTS):
+        response = http.get(url, headers=headers)
+        try:
+            response.raise_for_status()
+        except httpx.HTTPStatusError as exc:
+            last_error = FeedFetchError(f"{feed.value} returned HTTP {exc.response.status_code}")
+            if attempt + 1 == FETCH_ATTEMPTS:
+                raise last_error from exc
+            if sleep:
+                time.sleep(FETCH_BACKOFF_SECONDS * (2**attempt))
+            continue
+        return response
+    raise last_error or FeedFetchError(f"{feed.value} failed")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Write a small raw sample of one public feed. "
-            "This does not page, retry, or normalize. "
+            "This retries a few times, then stops. It does not page through a full dataset. "
             "Socrata samples default to a short row cap and are not filtered "
             "to a district."
         )

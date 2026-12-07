@@ -1,0 +1,162 @@
+[
+  {
+    "collision_id": "5c2b1614448bb3b3e2f805020ea7ffee",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "18:30",
+    "borough": "MANHATTAN",
+    "zip_code": "10022",
+    "latitude": "40.75582",
+    "longitude": "-73.970764",
+    "number_of_persons_injured": "1",
+    "on_street_name": "EAST 50 STREET"
+  },
+  {
+    "collision_id": "2518f4a00724591f238022d723c7c662",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "00:00",
+    "borough": "MANHATTAN",
+    "zip_code": "10025",
+    "latitude": "40.805508",
+    "longitude": "-73.96201",
+    "number_of_persons_injured": "1",
+    "on_street_name": "AMSTERDAM AVENUE"
+  },
+  {
+    "collision_id": "495b356045a3fccc50502870cf2c16be",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "10:27",
+    "borough": "MANHATTAN",
+    "zip_code": "10037",
+    "latitude": "40.81321",
+    "longitude": "-73.93877",
+    "number_of_persons_injured": "0"
+  },
+  {
+    "collision_id": "2d681c87085305da4feb06f35e9fa76e",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "07:00",
+    "borough": "MANHATTAN",
+    "zip_code": "10007",
+    "latitude": "40.71263",
+    "longitude": "-74.00792",
+    "number_of_persons_injured": "0"
+  },
+  {
+    "collision_id": "cdfa882d3d11cc9160fd97fdab0a1635",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "14:20",
+    "borough": "MANHATTAN",
+    "zip_code": "10022",
+    "latitude": "40.755505",
+    "longitude": "-73.96807",
+    "number_of_persons_injured": "1",
+    "on_street_name": "2 AVENUE"
+  },
+  {
+    "collision_id": "f51e578f0817f2591d556e68ba2b2832",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "23:13",
+    "borough": "MANHATTAN",
+    "zip_code": "10033",
+    "latitude": "40.846153",
+    "longitude": "-73.932335",
+    "number_of_persons_injured": "0",
+    "on_street_name": "WEST 178 STREET"
+  },
+  {
+    "collision_id": "e38131672e243b45918d6c8a40edd3d8",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "06:30",
+    "borough": "MANHATTAN",
+    "zip_code": "10065",
+    "latitude": "40.764732",
+    "longitude": "-73.96637",
+    "number_of_persons_injured": "1",
+    "on_street_name": "EAST 63 STREET"
+  },
+  {
+    "collision_id": "94f944a42c28098246412b4601b4d0b7",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "15:32",
+    "borough": "MANHATTAN",
+    "zip_code": "10029",
+    "latitude": "40.789948",
+    "longitude": "-73.94293",
+    "number_of_persons_injured": "1",
+    "on_street_name": "EAST 105 STREET"
+  },
+  {
+    "collision_id": "3c66cbf1626961c19624dd32929048a0",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "07:05",
+    "borough": "MANHATTAN",
+    "zip_code": "10075",
+    "latitude": "40.776077",
+    "longitude": "-73.961586",
+    "number_of_persons_injured": "1"
+  },
+  {
+    "collision_id": "3f146a474d634e4920efd4dab9bd2a33",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "20:15",
+    "borough": "MANHATTAN",
+    "zip_code": "10028",
+    "latitude": "40.77592",
+    "longitude": "-73.95317",
+    "number_of_persons_injured": "0",
+    "on_street_name": "EAST 83 STREET"
+  },
+  {
+    "collision_id": "77d081472dd38fd68b70f11cd41f8fbb",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "22:30",
+    "borough": "MANHATTAN",
+    "zip_code": "10011",
+    "latitude": "40.732315",
+    "longitude": "-74.00052",
+    "number_of_persons_injured": "0",
+    "on_street_name": "AVENUE OF THE AMERICAS"
+  },
+  {
+    "collision_id": "222b1206f297da6aa8d49d9293cb38b7",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "16:39",
+    "borough": "MANHATTAN",
+    "zip_code": "10033",
+    "latitude": "40.85358",
+    "longitude": "-73.932236",
+    "number_of_persons_injured": "0",
+    "on_street_name": "WEST 187 STREET"
+  },
+  {
+    "collision_id": "8955200b2a2064a4d786d39094a5ba48",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "16:00",
+    "borough": "MANHATTAN",
+    "zip_code": "10034",
+    "latitude": "40.86446",
+    "longitude": "-73.91895",
+    "number_of_persons_injured": "0",
+    "on_street_name": "WEST 207 STREET"
+  },
+  {
+    "collision_id": "9411156a50df9be4ed778537352d793c",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "11:43",
+    "borough": "MANHATTAN",
+    "zip_code": "10004",
+    "latitude": "40.704212",
+    "longitude": "-74.011566",
+    "number_of_persons_injured": "0"
+  },
+  {
+    "collision_id": "0495992d36f382889676edde6ebe3a51",
+    "crash_date": "2024-01-16T00:00:00.000",
+    "crash_time": "13:00",
+    "borough": "MANHATTAN",
+    "zip_code": "10032",
+    "latitude": "40.83733",
+    "longitude": "-73.94658",
+    "number_of_persons_injured": "0"
+  }
+]
